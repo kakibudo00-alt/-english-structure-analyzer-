@@ -4,38 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f7f4">
-<title>English Structure Analyzer</title>
+<title>English Structure Analyzer v2.0</title>
 <style>
-:root{--ink:#202522;--muted:#68716b;--line:#dce2dc;--paper:#fff;--bg:#f4f6f3;--accent:#315f4b}
+:root{--ink:#202522;--muted:#68716b;--line:#dce2dc;--paper:#fff;--bg:#f4f6f3;--accent:#315f4b;--accent2:#eaf1ec;--warn:#fff6e7}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;line-height:1.55}
-header{padding:24px 18px 16px;background:#fff;border-bottom:1px solid var(--line)}
+header{padding:22px 18px 16px;background:#fff;border-bottom:1px solid var(--line)}
 header h1{font-size:21px;line-height:1.25;margin:0 0 5px;letter-spacing:.01em}
 header p{margin:0;color:var(--muted);font-size:13px}
-main{max-width:900px;margin:0 auto;padding:16px;display:grid;gap:14px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 1px 2px #17251b0a}
-.panel h2{font-size:16px;margin:0 0 10px}
-.panel p.help{font-size:12px;color:var(--muted);margin:0 0 10px}
+main{max-width:900px;margin:0 auto;padding:14px;display:grid;gap:13px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 1px 2px #17251b0a}
+.panel h2{font-size:16px;margin:0 0 8px}
+.help{font-size:12px;color:var(--muted);margin:0 0 10px}
 label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
 input,textarea{width:100%;border:1px solid #cfd7d0;border-radius:9px;padding:11px 12px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
-textarea{min-height:130px;resize:vertical;line-height:1.6}
-textarea.large{min-height:220px}
-button{border:0;border-radius:10px;padding:12px 15px;font-size:14px;font-weight:700;cursor:pointer}
+textarea{min-height:125px;resize:vertical;line-height:1.6}
+textarea.large{min-height:210px}
+button{border:0;border-radius:10px;padding:11px 13px;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9abca6;outline-offset:2px}
 .primary{background:var(--accent);color:#fff}
 .secondary{background:#edf2ee;color:#234433;border:1px solid #d6e0d8}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
 .row button{flex:1}
 .note{font-size:12px;color:var(--muted);margin-top:8px}
-.status{font-size:12px;color:var(--accent);min-height:18px;margin-top:7px}
+.status{font-size:12px;color:var(--accent);min-height:18px;margin-top:7px;overflow-wrap:anywhere}
+.info{padding:10px 11px;border-radius:9px;background:var(--accent2);font-size:12px;color:#294c39;margin:10px 0}
+.warning{padding:10px 11px;border-radius:9px;background:var(--warn);font-size:12px;color:#74501b;margin:10px 0}
+.task-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:12px}
+.task-btn{background:#f3f6f3;color:#234433;border:1px solid #d6e0d8;text-align:left;min-height:54px;line-height:1.35}
+.task-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.task-btn small{display:block;font-weight:500;opacity:.82;margin-top:3px}
 #preview{background:#e8ece8;padding:12px;border-radius:12px;overflow:auto}
 .sheet{background:white;max-width:794px;min-height:500px;margin:0 auto 12px;padding:42px 48px;box-shadow:0 2px 12px #0001;font-family:"Yu Mincho","Hiragino Mincho ProN",serif}
 .sheet h2{font-size:17px;letter-spacing:.06em;border-bottom:1px solid #aaa;padding-bottom:8px;margin:0 0 20px}
 .sheet h3{font-family:-apple-system,sans-serif;font-size:12px;color:#555;margin:20px 0 8px}
 .sheet .body{white-space:pre-wrap;font-size:12px;line-height:1.9;overflow-wrap:anywhere}
-.sheet .translation{white-space:pre-wrap;font-size:12px;line-height:2}
+.sheet .translation{white-space:pre-wrap;font-size:12px;line-height:2;overflow-wrap:anywhere}
 .sheet .empty{color:#999;font-style:italic}
-.sheet .sub{font-family:-apple-system,sans-serif;font-size:10px;color:#666;margin-top:28px}
-.hidden{display:none}
+.hidden{display:none!important}
 @media print{
  @page{size:A4;margin:0}
  body{background:#fff}
@@ -46,47 +52,53 @@ button{border:0;border-radius:10px;padding:12px 15px;font-size:14px;font-weight:
  .sheet:last-child{page-break-after:auto;break-after:auto}
  .sheet .body,.sheet .translation{font-size:10.5pt;line-height:1.85}
 }
-@media(max-width:600px){main{padding:10px}.panel{padding:13px}.sheet{padding:24px 20px;min-height:420px}.row button{min-width:100%}}
+@media(max-width:600px){main{padding:10px}.panel{padding:13px}.sheet{padding:24px 20px;min-height:420px}.row button{min-width:100%}.task-list{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <header>
  <h1>English Structure Analyzer</h1>
- <p>英文構造解析・学習用PDF作成ツール</p>
+ <p>英文構造解析・学習用PDF作成ツール　v2.0</p>
 </header>
+<noscript><div style="margin:12px;padding:14px;border:1px solid #d99;background:#fff4f2;border-radius:10px;color:#8a2c20;font-size:14px">JavaScriptが実行されていません。GitHub Pagesの公開URLをSafariで開いてください。</div></noscript>
 <main>
  <section class="panel">
-  <h2>1. 解析用プロンプトを作る</h2>
-  <p class="help">英文を入力すると、ChatGPTに渡すための指示文を作成します。解析そのものはChatGPTで行います。</p>
-  <label for="source">英文本文</label>
-  <textarea id="source" class="large" placeholder="ここに英文を貼り付けてください。元の段落分けも維持してください。"></textarea>
+  <h2>1. 英文を入力する</h2>
+  <p class="help">長文による回答の途中終了を防ぐため、構造解析Aは2段落ずつ、全文和訳Cは4段落ずつに分け、語彙Bは全文から抽出します。</p>
   <label for="lesson">タイトル</label>
-  <input id="lesson" value="LESSON 10">
-  <div class="row">
-   <button class="primary" id="makePrompt">解析プロンプトを作成</button>
-   <button class="secondary" id="copyPrompt">プロンプトをコピー</button>
+  <input id="lesson" value="LESSON 10" autocomplete="off">
+  <label for="source">英文本文</label>
+  <textarea id="source" class="large" placeholder="英文を貼り付けてください。段落の間は空行、または段落冒頭に全角スペースを入れてください。"></textarea>
+  <div class="info" id="splitInfo">英文を入力すると、段落数と分割数を表示します。構造解析Aは2段落ずつ、全文和訳Cは4段落ずつに分けます。</div>
+  <div class="row"><button class="primary" id="makePrompts">分割プロンプトを作成</button></div>
+  <div id="taskArea" class="hidden">
+   <label>生成する作業を選択</label>
+   <div class="help">AとCは番号順に実行し、それぞれの回答を対応する欄に順番どおり貼り付けてください。Bは1回だけ実行します。</div>
+   <div class="task-list" id="taskList"></div>
+   <label for="prompt">選択中のプロンプト</label>
+   <textarea id="prompt" class="large" placeholder="上の作業ボタンを選択してください。"></textarea>
+   <div class="row">
+    <button class="primary" id="copyPrompt">このプロンプトをコピー</button>
+   </div>
+   <div class="status" id="promptStatus" aria-live="polite"></div>
   </div>
-  <label for="prompt">生成されたプロンプト</label>
-  <textarea id="prompt" class="large" placeholder="「解析プロンプトを作成」を押すと、ここに表示されます。"></textarea>
-  <div class="note">プロンプトをコピーしてChatGPTに送信し、返ってきた解析結果を下の欄に貼り付けてください。</div>
-  <div class="status" id="promptStatus" aria-live="polite"></div>
  </section>
 
  <section class="panel">
-  <h2>2. 解析結果を入力する</h2>
-  <p class="help">ChatGPTの回答を各欄に貼り付けます。本文欄は改行を維持して印刷します。</p>
-  <label for="analysis">構造解析済み本文（SVOC・句節・注釈を含む）</label>
-  <textarea id="analysis" class="large" placeholder="ChatGPTが作成した構造解析済み本文を貼り付け"></textarea>
-  <label for="vocab">難単語・熟語</label>
-  <textarea id="vocab" placeholder="難単語・熟語と日本語訳を貼り付け"></textarea>
-  <label for="translation">全文和訳（別ページ）</label>
-  <textarea id="translation" class="large" placeholder="全文和訳を貼り付け"></textarea>
+  <h2>2. ChatGPTの回答を貼り付ける</h2>
+  <p class="help">Aの各パートは構造解析欄に、Cの各パートは全文和訳欄に、番号順で続けて貼り付けてください。Bは語彙欄に貼り付けます。</p>
+  <label for="analysis">A. 構造解析済み本文（A-1、A-2…の順）</label>
+  <textarea id="analysis" class="large" placeholder="Aの回答を分割順にすべて貼り付け"></textarea>
+  <label for="vocab">B. 難単語・熟語</label>
+  <textarea id="vocab" placeholder="Bの回答を貼り付け"></textarea>
+  <label for="translation">C. 全文和訳（C-1、C-2…の順）</label>
+  <textarea id="translation" class="large" placeholder="Cの回答を貼り付け"></textarea>
   <div class="row">
    <button class="primary" id="refresh">プレビューを更新</button>
    <button class="secondary" id="print">PDFとして保存・印刷</button>
    <button class="secondary" id="clear">入力を消去</button>
   </div>
-  <div class="note">iPhoneでは「PDFとして保存・印刷」→共有メニューから「ファイルに保存」を選ぶとPDFとして保存できます。</div>
+  <div class="note">iPhoneでは印刷画面の共有メニューから「ファイルに保存」を選ぶとPDFとして保存できます。</div>
   <div class="status" id="saveStatus" aria-live="polite"></div>
  </section>
 
@@ -95,80 +107,170 @@ button{border:0;border-radius:10px;padding:12px 15px;font-size:14px;font-weight:
   <div id="preview">
    <article class="sheet">
     <h2 id="previewTitle">LESSON 10</h2>
-    <h3>STRUCTURE & VOCABULARY</h3>
-    <div class="body empty" id="previewAnalysis">構造解析済み本文がここに表示されます。</div>
-    <h3>DIFFICULT WORDS & IDIOMS</h3>
+    <h3>A. STRUCTURE ANALYSIS</h3>
+    <div class="body empty" id="previewAnalysis">構造解析結果がここに表示されます。</div>
+    <h3>B. VOCABULARY & IDIOMS</h3>
     <div class="body empty" id="previewVocab">難単語・熟語がここに表示されます。</div>
    </article>
    <article class="sheet">
-    <h2>JAPANESE TRANSLATION</h2>
+    <h2> C. JAPANESE TRANSLATION</h2>
     <div class="translation empty" id="previewTranslation">全文和訳がここに表示されます。</div>
    </article>
   </div>
  </section>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-const safe=(s)=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function setText(id,value,placeholder){
- const el=$(id); el.textContent=value.trim()||placeholder; el.classList.toggle("empty",!value.trim());
-}
-function updatePreview(){
- $("previewTitle").textContent=$("lesson").value.trim()||"ENGLISH";
- setText("previewAnalysis",$("analysis").value,"構造解析済み本文がここに表示されます。");
- setText("previewVocab",$("vocab").value,"難単語・熟語がここに表示されます。");
- setText("previewTranslation",$("translation").value,"全文和訳がここに表示されます。");
-}
-function buildPrompt(){
- const title=$("lesson").value.trim()||"ENGLISH";
- const passage=$("source").value.trim();
- if(!passage){$("promptStatus").textContent="先に英文本文を入力してください。";return;}
- $("prompt").value=`あなたは高校英語・大学受験英語の英文構造解析者です。以下の英文を、指定形式に厳密に従って解析してください。
+'use strict';
+const $ = id => document.getElementById(id);
+let tasks = [];
+let activeTaskId = null;
 
-【タイトル】
-${title}
-
-【必ず守る形式】
-1. 原文の段落構成を維持してください。文番号を付けたり、文ごとに改行したりせず、原文の段落を保ってください。
-2. 本文に直接、構造解析の注釈を入れてください。
-3. 主節のSVOCを明示し、対応する語句の直下に配置してください。主語・動詞・目的語・補語などの主要要素が分かるようにしてください。
-4. 句・節は全箇所をマーキングしてください。
+function splitParagraphs(raw){
+  const text = String(raw || '').replace(/\r\n?/g, '\n').trim();
+  if(!text) return [];
+  // 優先1：空行で段落を分ける
+  let parts = text.split(/\n[\t \u3000]*\n+/).map(s=>s.trim()).filter(Boolean);
+  if(parts.length > 1) return parts;
+  // 優先2：改行直後に全角スペースがある場合（教材本文でよく使われる段落字下げ）
+  parts = text.split(/\n(?=[\u3000][^\n])/).map(s=>s.trim()).filter(Boolean);
+  if(parts.length > 1) return parts;
+  // 優先3：各段落の先頭に全角スペースがある形式
+  return [text.replace(/\n[\u3000]/g,'\n').trim()];
+}
+function buildBaseRules(){
+ return `【厳守する解析ルール】
+1. 対象英文を省略・要約・言い換えせず、原文の語句と語順を維持してください。
+2. 主節のSVOCを明示してください。S/V/O/Cは対応する英語表現の直後または直下相当の位置に示し、修飾語と混同しないでください。
+3. 句・節は可能な限りすべてマーキングしてください。
    - ( )：副詞句
    - < >：形容詞句・前置詞句
    - [ ]：名詞句
-   ※記号の意味が重複する場合は、句の働きが分かるように説明を添えてください。
-5. 従属節の要素はS′/V′/O′/C′で示し、さらに内側の節はS″などで階層を表してください。
-6. 難単語と熟語を抽出し、日本語訳を付けてください。訳は対応する英語表現の直下に置く想定で、左詰めを基本とします。
-7. 本文の意味を変えず、自然で正確な全文和訳を作成してください。
-8. 解析で判断が分かれる箇所は、断定せず短く注記してください。原文にない語句を補わないでください。
-
-【出力】
-A. 構造解析済み本文（段落構成を維持）
-B. 難単語・熟語（英語表現 — 日本語訳）
-C. 全文和訳（原文の段落構成を維持）
-
-注釈の対応関係が分かるようにし、本文・SVOC・訳注が混同しない表記にしてください。Markdownの見出しを使ってA/B/Cを区別してください。
-
-【英文】
-${passage}`;
- $("promptStatus").textContent="プロンプトを作成しました。コピーしてChatGPTに送信してください。";
+   括弧の機能が重なる場合は、必要に応じて「形容詞用法」「副詞用法」など短く補足してください。
+4. 従属節の要素はS′/V′/O′/C′で示し、さらに内側の節はS″/V″などで階層を表してください。
+5. 受動態・準動詞・形式主語・形式目的語・同格・関係詞・省略・倒置など、構造判断に重要な点は正確に示してください。
+6. 解釈が分かれる箇所は断定せず、短い注記を付けてください。原文にない語句を補わないでください。
+7. 原文の段落構成を維持してください。文ごとに独立した番号を付けたり、段落を統合したりしないでください。
+8. 回答の冒頭に長い前置きや説明を付けず、指定された出力だけを提示してください。指定範囲を最後まで処理し、途中を「以下同様」などで省略しないでください。`;
 }
-$("makePrompt").addEventListener("click",buildPrompt);
-$("copyPrompt").addEventListener("click",async()=>{
- const val=$("prompt").value;
- if(!val){$("promptStatus").textContent="先にプロンプトを作成してください。";return;}
- try{await navigator.clipboard.writeText(val);$("promptStatus").textContent="コピーしました。ChatGPTに貼り付けてください。";}
- catch(e){$("prompt").focus();$("prompt").select();$("promptStatus").textContent="テキストを選択しました。長押ししてコピーしてください。";}
+function makeTaskSet(){
+ const title = $('lesson').value.trim() || 'ENGLISH';
+ const passage = $('source').value.trim();
+ if(!passage){
+  $('promptStatus').textContent = '英文本文を入力してください。';
+  alert('先に英文本文を入力してください。');
+  $('source').focus();
+  return;
+ }
+ const paras = splitParagraphs(passage);
+ const chunkSize = 2;
+ const chunks = [];
+ for(let i=0;i<paras.length;i+=chunkSize) chunks.push(paras.slice(i,i+chunkSize));
+ const translationChunkSize = 4;
+ const translationChunks = [];
+ for(let i=0;i<paras.length;i+=translationChunkSize) translationChunks.push(paras.slice(i,i+translationChunkSize));
+ tasks = [];
+ chunks.forEach((chunk,i)=>{
+  const first = i*chunkSize+1;
+  const last = first+chunk.length-1;
+  const chunkText = chunk.join('\n\n');
+  const prompt = `あなたは高校英語・大学受験英語の英文構造解析者です。次の英文のうち、指定された段落だけを完全に解析してください。\n\n【タイトル】\n${title}\n\n【作業】A. 構造解析（分割 ${i+1}/${chunks.length}）\n【今回の対象】全${paras.length}段落中、第${first}段落〜第${last}段落\n\n${buildBaseRules()}\n\n【追加指示】\n- 今回指定された${chunk.length}段落だけを解析してください。他の段落には触れないでください。
+- 各段落内の全ての文を解析してください。文・節・句を飛ばさないでください。
+- 今回の出力には語彙一覧や全文和訳を含めないでください。構造解析だけに集中してください。
+- 回答の見出しは「A-${i+1}/${chunks.length} 構造解析」としてください。後で他のパートと結合するため、末尾にまとめや次回予告を付けないでください。
+- 原文の段落境界を保ってください。\n\n【英文】\n${chunkText}`;
+  tasks.push({id:`A${i+1}`,kind:'A',label:`A-${i+1}/${chunks.length} 構造解析`,detail:`段落 ${first}〜${last}`,prompt});
+ });
+ const vocabPrompt = `あなたは高校英語・大学受験英語の語彙指導者です。次の英文全体から、学習上重要な難単語・熟語・構文表現を抽出してください。\n\n【タイトル】\n${title}\n\n【作業】B. 難単語・熟語の抽出\n\n【出力形式】\n英語表現 — 文脈に合った自然な日本語訳\n\n【厳守事項】\n- 本文全体を対象にしてください。
+- 高校英語・大学受験で重要な語句、意味を取り違えやすい語句、熟語・群動詞を優先してください。
+- 本文に実際に登場する形で記載してください。本文にない語句を追加しないでください。
+- 同じ語句の重複はまとめてください。
+- 易しすぎる基本語は原則として省き、訳語はこの本文での意味に合わせてください。
+- 表形式で「英語表現」「日本語訳」を対応させてください。長い解説は不要です。
+- 構造解析や全文和訳は出力しないでください。\n\n【英文全文】\n${passage}`;
+ tasks.push({id:'B',kind:'B',label:'B. 難単語・熟語',detail:'全文から抽出',prompt:vocabPrompt});
+ translationChunks.forEach((chunk,i)=>{
+  const first = i*translationChunkSize+1;
+  const last = first+chunk.length-1;
+  const translationText = chunk.join('\n\n');
+  const translationPrompt = `あなたは高校英語・大学受験英語の翻訳者です。次の英文の指定範囲を、意味を正確に保って自然な日本語に翻訳してください。\n\n【タイトル】\n${title}\n\n【作業】C. 全文和訳（分割 ${i+1}/${translationChunks.length}）\n【今回の対象】全${paras.length}段落中、第${first}段落〜第${last}段落\n\n【厳守事項】\n- 今回指定された段落の全ての文を訳してください。省略・要約・補足をしないでください。
+- 原文の段落構成と段落順を維持してください。
+- 文ごとに番号を付けず、段落単位で訳してください。
+- 人名・組織名・歴史的事項は原文に従ってください。
+- 代名詞の指示対象や修飾関係を正確に読み取り、自然な日本語にしてください。
+- 和訳以外の構造解析や語彙一覧、前置き・まとめは出力しないでください。
+- 回答の見出しは「C-${i+1}/${translationChunks.length} 全文和訳」としてください。末尾にまとめや次回予告を付けないでください。\n\n【英文】\n${translationText}`;
+  tasks.push({id:`C${i+1}`,kind:'C',label:`C-${i+1}/${translationChunks.length} 全文和訳`,detail:`段落 ${first}〜${last}`,prompt:translationPrompt});
+ });
+ renderTasks();
+ $('taskArea').classList.remove('hidden');
+ $('splitInfo').textContent = `全${paras.length}段落を認識しました。構造解析Aは${chunks.length}回（1回${chunkSize}段落）、語彙Bは1回、全文和訳Cは${translationChunks.length}回（1回${translationChunkSize}段落）実行します。合計${tasks.length}個のプロンプトです。`;
+ if(paras.length===1){
+  $('splitInfo').textContent += ' ※段落区切りを1つしか認識できませんでした。複数段落なら、段落間に空行を入れてから作り直してください。';
+ }
+ selectTask(tasks[0].id);
+ $('promptStatus').textContent = '分割プロンプトを作成しました。Aを番号順に実行し、Bを1回、Cを番号順に実行してください。';
+ $('taskArea').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderTasks(){
+ const box=$('taskList'); box.replaceChildren();
+ tasks.forEach(task=>{
+  const btn=document.createElement('button');
+  btn.type='button'; btn.className='task-btn'; btn.dataset.task=task.id;
+  btn.innerHTML = `${task.label}<small>${task.detail}</small>`;
+  btn.addEventListener('click',()=>selectTask(task.id));
+  box.appendChild(btn);
+ });
+}
+function selectTask(id){
+ const task=tasks.find(t=>t.id===id); if(!task) return;
+ activeTaskId=id; $('prompt').value=task.prompt;
+ document.querySelectorAll('.task-btn').forEach(btn=>btn.classList.toggle('active',btn.dataset.task===id));
+ $('promptStatus').textContent=`選択中：${task.label}。コピーしてChatGPTに送信してください。`;
+}
+async function copyPrompt(){
+ const value=$('prompt').value;
+ if(!value){$('promptStatus').textContent='先に作業を選択してください。';return;}
+ try{
+  if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(value);}
+  else throw new Error('clipboard unavailable');
+  $('promptStatus').textContent='コピーしました。ChatGPTに貼り付けてください。';
+ }catch(e){
+  $('prompt').focus();$('prompt').select();
+  const ok=document.execCommand && document.execCommand('copy');
+  $('promptStatus').textContent=ok?'コピーしました。ChatGPTに貼り付けてください。':'テキストを選択しました。長押しして「コピー」を選んでください。';
+ }
+}
+function setPreviewText(id,value,placeholder){
+ const el=$(id); el.textContent=value.trim()||placeholder; el.classList.toggle('empty',!value.trim());
+}
+function updatePreview(){
+ $('previewTitle').textContent=$('lesson').value.trim()||'ENGLISH';
+ setPreviewText('previewAnalysis',$('analysis').value,'構造解析結果がここに表示されます。');
+ setPreviewText('previewVocab',$('vocab').value,'難単語・熟語がここに表示されます。');
+ setPreviewText('previewTranslation',$('translation').value,'全文和訳がここに表示されます。');
+}
+function updateCount(){
+ const value=$('source').value.trim();
+ if(!value){$('splitInfo').textContent='英文を入力すると、段落数と分割数を表示します。構造解析Aは2段落ずつ、全文和訳Cは4段落ずつに分けます。';return;}
+ const count=splitParagraphs(value).length;
+ const chunks=Math.ceil(count/2);
+ const translationChunks=Math.ceil(count/4);
+ $('splitInfo').textContent=`現在${count}段落を認識しています。構造解析Aは${chunks}回（2段落ずつ）、全文和訳Cは${translationChunks}回（4段落ずつ）に分割されます。「分割プロンプトを作成」を押してください。`;
+ if(count===1) $('splitInfo').textContent+=' 複数段落なら、段落間に空行を入れると正確に分割できます。';
+}
+$('makePrompts').addEventListener('click',makeTaskSet);
+$('copyPrompt').addEventListener('click',copyPrompt);
+$('refresh').addEventListener('click',()=>{updatePreview();$('saveStatus').textContent='プレビューを更新しました。';});
+$('print').addEventListener('click',()=>{updatePreview();window.print();});
+$('clear').addEventListener('click',()=>{
+ if(!confirm('入力内容をすべて消去しますか？')) return;
+ ['source','prompt','analysis','vocab','translation'].forEach(id=>$(id).value='');
+ $('lesson').value='LESSON 10';tasks=[];activeTaskId=null;$('taskList').replaceChildren();$('taskArea').classList.add('hidden');
+ $('promptStatus').textContent='';$('saveStatus').textContent='入力を消去しました。';updatePreview();updateCount();
 });
-$("refresh").addEventListener("click",()=>{updatePreview();$("saveStatus").textContent="プレビューを更新しました。";});
-$("print").addEventListener("click",()=>{updatePreview();window.print();});
-$("clear").addEventListener("click",()=>{
- if(!confirm("入力内容をすべて消去しますか？"))return;
- ["source","prompt","analysis","vocab","translation"].forEach(id=>$(id).value="");
- $("lesson").value="LESSON 10";updatePreview();$("promptStatus").textContent="";$("saveStatus").textContent="入力を消去しました。";
-});
-["lesson","analysis","vocab","translation"].forEach(id=>$(id).addEventListener("input",updatePreview));
-updatePreview();
+$('source').addEventListener('input',updateCount);
+['lesson','analysis','vocab','translation'].forEach(id=>$(id).addEventListener('input',updatePreview));
+updatePreview();updateCount();
 </script>
 </body>
 </html>
